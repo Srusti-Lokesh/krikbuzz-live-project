@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+test('health contract is documented',()=>{const fs=require('node:fs');const readme=fs.readFileSync('README.md','utf8');assert.match(readme,/GET \/api\/health/);assert.match(readme,/\{ "status": "ok" \}/);});
+test('required routes are present',()=>{const fs=require('node:fs');const source=fs.readFileSync('src/server.js','utf8');for(const route of ['/api/auth/signup','/api/auth/login','/api/matches/:id/balls','/api/matches/:id/predictions','/api/matches/:id/leaderboard','/api/matches/:id/chat','/api/matches/:id/ask','/api/matches/:id/simulate'])assert.ok(source.includes(route),`missing ${route}`);});
